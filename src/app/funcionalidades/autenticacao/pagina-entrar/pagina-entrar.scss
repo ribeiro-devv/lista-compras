@@ -1,0 +1,73 @@
+.moldura {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 8vh 0 4vh;
+}
+
+.marca {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  &__simbolo {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1rem;
+    border-radius: var(--app-raio-grande);
+    display: grid;
+    place-items: center;
+    background: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+
+    ion-icon {
+      font-size: 2.25rem;
+    }
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  &__frase {
+    margin: 0.5rem 0 0;
+    color: var(--ion-color-medium);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+}
+
+.dica {
+  display: block;
+  margin: 0.5rem 0.25rem 0;
+  font-size: 0.8rem;
+}
+
+.termos {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ion-color-medium-shade);
+
+  input {
+    /* Alvo de toque confortavel: marcar os termos nao pode virar mira de precisao. */
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--ion-color-primary);
+  }
+
+  a {
+    color: var(--ion-color-primary-shade);
+  }
+}
+
+.recado {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}

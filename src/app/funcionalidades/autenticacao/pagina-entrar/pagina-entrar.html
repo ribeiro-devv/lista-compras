@@ -1,0 +1,114 @@
+<ion-content class="ion-padding">
+  <div class="moldura">
+    <header class="marca">
+      <div class="marca__simbolo" aria-hidden="true">
+        <ion-icon name="basket-outline"></ion-icon>
+      </div>
+      <h1>Minha Lista</h1>
+      <p class="marca__frase">
+        Anote o que falta na hora que acaba. No mercado, a lista ja esta pronta.
+      </p>
+    </header>
+
+    <ion-segment
+      [value]="aba()"
+      (ionChange)="trocarAba($any($event.detail.value))"
+      class="ion-margin-bottom"
+    >
+      <ion-segment-button value="entrar">
+        <ion-label>Entrar</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="cadastrar">
+        <ion-label>Criar conta</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <form (ngSubmit)="enviar()">
+      @if (aba() === 'cadastrar') {
+        <ion-input
+          label="Seu nome"
+          labelPlacement="floating"
+          fill="outline"
+          autocomplete="name"
+          enterkeyhint="next"
+          [value]="nome()"
+          (ionInput)="nome.set($any($event.target).value)"
+          class="ion-margin-bottom"
+        ></ion-input>
+      }
+
+      <ion-input
+        label="E-mail"
+        labelPlacement="floating"
+        fill="outline"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        enterkeyhint="next"
+        [value]="email()"
+        (ionInput)="email.set($any($event.target).value)"
+        class="ion-margin-bottom"
+      ></ion-input>
+
+      <ion-input
+        label="Senha"
+        labelPlacement="floating"
+        fill="outline"
+        type="password"
+        [autocomplete]="aba() === 'entrar' ? 'current-password' : 'new-password'"
+        enterkeyhint="go"
+        [clearOnEdit]="false"
+        [value]="senha()"
+        (ionInput)="senha.set($any($event.target).value)"
+      ></ion-input>
+
+      @if (aba() === 'cadastrar') {
+        <ion-note class="dica">Pelo menos 8 caracteres, com letras e numeros.</ion-note>
+
+        <label class="termos">
+          <input
+            type="checkbox"
+            [checked]="aceitouTermos()"
+            (change)="aceitouTermos.set($any($event.target).checked)"
+          />
+          <span>
+            Li e aceito os <a href="/termos" target="_blank" rel="noopener">Termos de uso</a> e a
+            <a href="/privacidade" target="_blank" rel="noopener">Politica de privacidade</a>.
+          </span>
+        </label>
+      }
+
+      @if (erro()) {
+        <ion-text color="danger" role="alert">
+          <p class="recado">{{ erro() }}</p>
+        </ion-text>
+      }
+
+      @if (aviso()) {
+        <ion-text color="success" role="status">
+          <p class="recado">{{ aviso() }}</p>
+        </ion-text>
+      }
+
+      <ion-button
+        type="submit"
+        expand="block"
+        size="large"
+        [disabled]="!podeEnviar()"
+        class="ion-margin-top"
+      >
+        @if (enviando()) {
+          <ion-spinner name="dots" aria-label="Enviando"></ion-spinner>
+        } @else {
+          {{ aba() === 'entrar' ? 'Entrar' : 'Criar minha conta' }}
+        }
+      </ion-button>
+
+      @if (aba() === 'entrar') {
+        <ion-button fill="clear" expand="block" type="button" (click)="recuperarSenha()">
+          Esqueci minha senha
+        </ion-button>
+      }
+    </form>
+  </div>
+</ion-content>
