@@ -1,0 +1,129 @@
+<ion-header [translucent]="true">
+  <ion-toolbar [style.--background]="lista()?.cor" [style.--color]="'#fff'">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/listas" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ lista()?.nome ?? 'Lista' }}</ion-title>
+    @if (lista() && lista()!.papel !== 'leitor' && !lista()!.concluida) {
+      <ion-buttons slot="end">
+        <ion-button (click)="concluir()" aria-label="Concluir compra">
+          <ion-icon slot="icon-only" name="checkmark-done-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (carregando()) {
+    <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+  } @else if (erro()) {
+    <div class="centro texto-central ion-padding">
+      <p>{{ erro() }}</p>
+      <ion-button fill="outline" routerLink="/listas">Voltar para minhas listas</ion-button>
+    </div>
+  } @else if (lista()) {
+    @if (lista()!.concluida) {
+      <div class="aviso-concluida">
+        <ion-icon name="bag-check-outline"></ion-icon>
+        Compra concluída — esta lista está somente para consulta.
+      </div>
+    }
+
+    @if (lista()!.quantidadeItens === 0) {
+      <div class="centro vazio ion-padding">
+        <div class="vazio__simbolo"><ion-icon name="cart-outline"></ion-icon></div>
+        <h2>Lista vazia</h2>
+        <p>Toque no botão + para adicionar o que está faltando em casa.</p>
+      </div>
+    } @else {
+      @for (grupo of grupos(); track grupo.categoria.id) {
+        <ion-item-group>
+          <ion-item-divider sticky>
+            <ion-icon
+              [name]="grupo.categoria.icone"
+              slot="start"
+              [style.color]="grupo.categoria.cor"
+            ></ion-icon>
+            <ion-label>{{ grupo.categoria.nome }}</ion-label>
+            <span slot="end" class="grupo-subtotal">{{ formatarReais(grupo.subtotal) }}</span>
+          </ion-item-divider>
+
+          @for (item of grupo.itens; track item.id) {
+            <ion-item
+              [button]="!lista()!.somenteLeitura"
+              detail="false"
+              [class.item--comprado]="item.comprado"
+              (click)="editarItem(item, $event)"
+            >
+              <ion-checkbox
+                slot="start"
+                [checked]="item.comprado"
+                [disabled]="lista()!.somenteLeitura"
+                (ionChange)="alternarComprado(item)"
+                (click)="$event.stopPropagation()"
+                [attr.aria-label]="'Marcar ' + item.descricao + ' como comprado'"
+              ></ion-checkbox>
+
+              <ion-label>
+                <h3>{{ item.descricao }}</h3>
+                <p>
+                  {{ formatarQuantidade(item.quantidade) }} {{ rotuloUnidade[item.unidade] }}
+                  @if (item.temPreco) {
+                    × {{ formatarReais(item.precoUnitario!) }}
+                  }
+                </p>
+              </ion-label>
+
+              @if (item.subtotal > 0) {
+                <span slot="end" class="item-subtotal">{{ formatarReais(item.subtotal) }}</span>
+              }
+            </ion-item>
+          }
+        </ion-item-group>
+      }
+      <div class="espaco-rodape"></div>
+    }
+  }
+</ion-content>
+
+<!-- Rodape fixo: o calculo antes do caixa. Some quando a lista esta vazia. -->
+@if (lista() && lista()!.quantidadeItens > 0) {
+  <ion-footer class="rodape-total">
+    <div class="rodape-total__interno" [class.rodape-total__interno--alerta]="lista()!.estourouOrcamento">
+      <div class="rodape-total__linha">
+        <div>
+          <span class="rotulo">No carrinho</span>
+          <strong>{{ formatarReais(lista()!.totalComprado) }}</strong>
+        </div>
+        <div class="direita">
+          <span class="rotulo">Total da lista</span>
+          <strong class="grande">{{ formatarReais(lista()!.total) }}</strong>
+        </div>
+      </div>
+
+      @if (lista()!.temOrcamento) {
+        <div class="rodape-total__orcamento">
+          @if (lista()!.estourouOrcamento) {
+            <span>Passou {{ formatarReais(-lista()!.saldoOrcamento!) }} do orçamento de {{ formatarReais(lista()!.orcamento!) }}</span>
+          } @else {
+            <span>Ainda cabe {{ formatarReais(lista()!.saldoOrcamento!) }} no orçamento de {{ formatarReais(lista()!.orcamento!) }}</span>
+          }
+        </div>
+      }
+
+      <ion-progress-bar
+        [value]="lista()!.progresso"
+        [style.--progress-background]="lista()!.cor"
+      ></ion-progress-bar>
+    </div>
+  </ion-footer>
+}
+
+@if (lista() && !lista()!.somenteLeitura) {
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="fab-acima-rodape">
+    <ion-fab-button (click)="adicionarItem()" aria-label="Adicionar item">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+}

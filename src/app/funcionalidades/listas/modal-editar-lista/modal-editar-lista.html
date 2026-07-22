@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ editando() ? 'Editar lista' : 'Nova lista' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="fechar()" aria-label="Fechar">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-input
+    label="Nome da lista"
+    labelPlacement="floating"
+    fill="outline"
+    placeholder="Compras do mês, Feira de quarta..."
+    [value]="nome()"
+    (ionInput)="nome.set($any($event.target).value)"
+    maxlength="80"
+  ></ion-input>
+
+  <h2 class="secao">Cor</h2>
+  <div class="paleta" role="radiogroup" aria-label="Cor da lista">
+    @for (opcao of cores; track opcao.valor) {
+      <button
+        type="button"
+        class="bolinha"
+        role="radio"
+        [attr.aria-checked]="cor() === opcao.valor"
+        [attr.aria-label]="opcao.nome"
+        [class.bolinha--ativa]="cor() === opcao.valor"
+        [style.background]="opcao.valor"
+        (click)="cor.set(opcao.valor)"
+      ></button>
+    }
+  </div>
+
+  <h2 class="secao">Ícone</h2>
+  <div class="icones" role="radiogroup" aria-label="Ícone da lista">
+    @for (nomeIcone of icones; track nomeIcone) {
+      <button
+        type="button"
+        class="tile-icone"
+        role="radio"
+        [attr.aria-checked]="icone() === nomeIcone"
+        [class.tile-icone--ativo]="icone() === nomeIcone"
+        [style.--cor-ativa]="cor()"
+        (click)="icone.set(nomeIcone)"
+      >
+        <ion-icon [name]="nomeIcone"></ion-icon>
+      </button>
+    }
+  </div>
+
+  <h2 class="secao">Detalhes <span class="opcional">(opcional)</span></h2>
+
+  <ion-item lines="none" class="campo">
+    <ion-label position="stacked">Dia de ir ao mercado</ion-label>
+    <input
+      type="date"
+      class="entrada-nativa"
+      [value]="data()"
+      (change)="data.set($any($event.target).value)"
+    />
+  </ion-item>
+
+  <ion-input
+    label="Orçamento"
+    labelPlacement="stacked"
+    fill="outline"
+    type="text"
+    inputmode="decimal"
+    placeholder="R$ 0,00"
+    [value]="orcamento()"
+    (ionInput)="orcamento.set($any($event.target).value)"
+    class="ion-margin-top"
+  ></ion-input>
+  <ion-text color="medium">
+    <p class="dica">Se preencher, o app avisa quando a compra passar desse valor.</p>
+  </ion-text>
+
+  <ion-button
+    expand="block"
+    size="large"
+    class="ion-margin-top"
+    [disabled]="!podeSalvar()"
+    (click)="confirmar()"
+  >
+    @if (salvando()) {
+      <ion-spinner name="dots"></ion-spinner>
+    } @else {
+      {{ editando() ? 'Salvar alterações' : 'Criar lista' }}
+    }
+  </ion-button>
+</ion-content>

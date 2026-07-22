@@ -89,9 +89,13 @@ Isso roda, em ordem:
 
 | Migração | O que faz |
 |---|---|
-| `20260716120000_perfis_categorias_produtos.sql` | Tabelas `perfis`, `categorias`, `produtos` + gatilho que cria o perfil no cadastro |
-| `20260716120100_seed_catalogo.sql` | 12 categorias e ~170 produtos brasileiros no catálogo global |
-| `20260716120200_rls_catalogo.sql` | **RLS** — as políticas que impedem uma pessoa de ler o dado da outra |
+| `20260716120000_perfis_categorias_produtos.sql` | Tabelas `perfis`, `categorias`, `produtos` + gatilho que cria o perfil (com carimbo de aceite dos termos) no cadastro |
+| `20260716120100_seed_catalogo.sql` | 12 categorias e ~180 produtos brasileiros no catálogo global |
+| `20260716120200_rls_catalogo.sql` | **RLS** do catálogo — impede uma pessoa de ler o dado da outra |
+| `20260716130000_listas_itens_membros.sql` | Tabelas `listas`, `membros_lista`, `itens_lista` (subtotal gerado pelo banco), `historico_compras` + gatilhos (dono vira membro; concluir alimenta o histórico) |
+| `20260716130100_rls_listas.sql` | **RLS** das listas por papel (dono/editor/leitor), via `eh_membro_da_lista` |
+| `20260716140000_busca_produtos.sql` | Função `buscar_produtos` — autocomplete tolerante a erro de digitação (trigram) |
+| `20260716150000_resumo_listas.sql` | View `resumo_listas` com totais agregados para os cards da home (respeita RLS via `security_invoker`) |
 
 Confirme que o catálogo entrou (**SQL Editor** no painel):
 
@@ -248,6 +252,46 @@ grep -ri "service_role" src/
 | `npx supabase db diff --linked` | Mostra o que mudou antes de aplicar |
 | `npx supabase test db` | Testes de RLS (**precisa do Docker Desktop ligado**) |
 | `vercel --prod` | Publica |
+
+### Desenvolver contra o Supabase local
+
+Você já tem o Supabase local rodando. Para o app apontar para ele em vez da
+nuvem durante o desenvolvimento, troque os valores do `.env` pelos do local
+(pegue com `npx supabase status`):
+
+```
+NG_APP_SUPABASE_URL=http://127.0.0.1:54321
+NG_APP_SUPABASE_ANON_KEY=<ANON_KEY que aparece no supabase status>
+```
+
+Rode `npm start`. Os e-mails de confirmação **não são enviados de verdade** —
+eles caem no Mailpit: <http://localhost:54324>. Abra lá, clique no link de
+confirmação e siga o fluxo normal.
+
+Para voltar a apontar para a nuvem, restaure os valores da nuvem no `.env`.
+A `anon key` da nuvem começa com `sb_publishable_...`; a do local é um JWT
+longo (`eyJ...`) — dá para diferenciar de relance.
+
+> **Cuidado ao alternar:** `npm run build` e `npm test` rodam um passo que
+> regenera o `environment.ts` a partir do `.env`. Se o `.env` apontar para a
+> nuvem e você tiver um `ng serve` rodando contra o local, um `build` em outra
+> janela faz o `ng serve` recompilar apontando para a nuvem sem aviso. Se o app
+> "perder" seus dados locais de repente, foi isso: rode
+> `npm run ambiente` com as variáveis do local e o `ng serve` recompila de volta.
+
+> **Confirmar e-mail no local sem abrir o Mailpit:** para testes rápidos, dá
+> para confirmar direto no banco:
+> ```sql
+> update auth.users set email_confirmed_at = now() where email = 'voce@teste.local';
+> ```
+
+Comandos úteis do local:
+
+```bash
+npx supabase status      # mostra URLs e chaves do stack local
+npx supabase db reset    # recria o banco do zero: migrações + seed limpos
+npx supabase stop        # derruba os containers quando terminar
+```
 
 ### Rodar os testes de RLS
 

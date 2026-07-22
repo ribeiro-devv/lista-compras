@@ -1,0 +1,105 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ editando() ? 'Editar item' : 'Adicionar item' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="fechar()" aria-label="Fechar">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-input
+    label="O que você precisa?"
+    labelPlacement="floating"
+    fill="outline"
+    placeholder="Digite: arroz, sabão, banana..."
+    [value]="termo()"
+    (ionInput)="aoDigitar($any($event.target).value)"
+    [autofocus]="!editando()"
+  ></ion-input>
+
+  @if (buscando()) {
+    <div class="busca-status"><ion-spinner name="dots"></ion-spinner></div>
+  }
+
+  @if (sugestoes().length > 0) {
+    <ion-list class="sugestoes">
+      @for (produto of sugestoes(); track produto.id) {
+        <ion-item button detail="false" (click)="escolher(produto)">
+          <ion-icon name="search-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>
+            {{ produto.nome }}
+            @if (!produto.ehGlobal) {
+              <ion-text color="medium"><span class="tag-meu">seu item</span></ion-text>
+            }
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  } @else if (termo().trim().length >= 2 && !buscando() && !produtoEscolhido()) {
+    <ion-text color="medium">
+      <p class="sem-catalogo">
+        Não está no catálogo — vou adicionar “{{ termo().trim() }}” como item avulso.
+      </p>
+    </ion-text>
+  }
+
+  @if (temItem()) {
+    <div class="editor">
+      <h2 class="editor__titulo">{{ descricaoAtual() }}</h2>
+
+      <label class="rotulo">Quantidade</label>
+      <div class="passo">
+        <button type="button" (click)="ajustarQuantidade(-1)" aria-label="Diminuir">
+          <ion-icon name="remove-outline"></ion-icon>
+        </button>
+        <ion-input
+          type="number"
+          inputmode="decimal"
+          fill="outline"
+          class="passo__valor"
+          [value]="quantidade()"
+          (ionInput)="quantidade.set(+$any($event.target).value || quantidade())"
+        ></ion-input>
+        <button type="button" (click)="ajustarQuantidade(1)" aria-label="Aumentar">
+          <ion-icon name="add-outline"></ion-icon>
+        </button>
+      </div>
+
+      <label class="rotulo">Unidade</label>
+      <ion-segment
+        scrollable
+        [value]="unidade()"
+        (ionChange)="unidade.set($any($event.detail.value))"
+      >
+        @for (u of unidades; track u) {
+          <ion-segment-button [value]="u">
+            <ion-label>{{ rotuloUnidade[u] }}</ion-label>
+          </ion-segment-button>
+        }
+      </ion-segment>
+
+      <label class="rotulo">Preço por unidade</label>
+      <ion-input
+        type="text"
+        inputmode="decimal"
+        fill="outline"
+        placeholder="R$ 0,00 (opcional)"
+        [value]="preco()"
+        (ionInput)="preco.set($any($event.target).value)"
+      ></ion-input>
+
+      @if (subtotalPrevisto() > 0) {
+        <p class="subtotal">
+          Subtotal: <strong>{{ formatarReais(subtotalPrevisto()) }}</strong>
+        </p>
+      }
+
+      <ion-button expand="block" size="large" class="ion-margin-top" (click)="confirmar()">
+        {{ editando() ? 'Salvar' : 'Adicionar à lista' }}
+      </ion-button>
+    </div>
+  }
+</ion-content>

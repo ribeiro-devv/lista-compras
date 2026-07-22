@@ -1,0 +1,85 @@
+.secao {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 1.75rem 0 0.75rem;
+
+  .opcional {
+    font-weight: 400;
+    color: var(--ion-color-medium);
+    font-size: 0.85rem;
+  }
+}
+
+.paleta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.bolinha {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+
+  &--ativa {
+    border-color: var(--ion-text-color);
+    transform: scale(1.1);
+  }
+}
+
+.icones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 0.6rem;
+}
+
+.tile-icone {
+  aspect-ratio: 1;
+  border-radius: var(--app-raio);
+  border: 2px solid var(--ion-color-step-150, #e0e0e0);
+  background: var(--ion-color-step-50, #f7f7f7);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 1.5rem;
+    color: var(--ion-color-medium);
+  }
+
+  &--ativo {
+    border-color: var(--cor-ativa);
+    background: color-mix(in srgb, var(--cor-ativa) 15%, transparent);
+
+    ion-icon {
+      color: var(--cor-ativa);
+    }
+  }
+}
+
+.campo {
+  --padding-start: 0;
+  margin-top: 0.5rem;
+}
+
+/* Input date nativo estilizado para nao destoar dos campos do Ionic. */
+.entrada-nativa {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.35rem;
+  border: 1px solid var(--ion-color-step-250, #c8c8c8);
+  border-radius: var(--app-raio);
+  background: transparent;
+  color: var(--ion-text-color);
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.dica {
+  font-size: 0.8rem;
+  margin: 0.4rem 0.25rem 0;
+}

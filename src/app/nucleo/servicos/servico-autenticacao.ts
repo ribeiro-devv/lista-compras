@@ -58,7 +58,10 @@ export class ServicoAutenticacao {
       password: senha,
       options: {
         // Lido pelo gatilho criar_perfil_para_novo_usuario no banco.
-        data: { nome_exibicao: nomeExibicao },
+        // aceitou_termos: o botao de cadastro so habilita com o aceite marcado,
+        // entao todo cadastro que chega aqui consentiu. O gatilho transforma
+        // essa intencao no carimbo aceitou_termos_em — a prova exigida pela LGPD.
+        data: { nome_exibicao: nomeExibicao, aceitou_termos: true },
         emailRedirectTo: `${window.location.origin}/listas`,
       },
     });

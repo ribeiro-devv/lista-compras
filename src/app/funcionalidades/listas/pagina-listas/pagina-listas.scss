@@ -1,0 +1,165 @@
+.centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 1rem;
+}
+
+.texto-central {
+  text-align: center;
+}
+
+.vazio {
+  text-align: center;
+  max-width: 340px;
+  margin: 0 auto;
+
+  &__simbolo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--ion-color-primary) 15%, transparent);
+
+    ion-icon {
+      font-size: 3rem;
+      color: var(--ion-color-primary);
+    }
+  }
+
+  h2 {
+    margin: 0.5rem 0 0;
+    font-weight: 700;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    line-height: 1.5;
+    margin: 0.25rem 0 1rem;
+  }
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+  padding-bottom: 6rem; /* espaco para o FAB nao cobrir o ultimo cartao */
+}
+
+.cartao {
+  position: relative;
+  text-align: left;
+  background: var(--ion-card-background, var(--ion-color-step-50, #fff));
+  border-radius: var(--app-raio-grande);
+  padding: 1rem;
+  border: 1px solid var(--ion-color-step-100, #eee);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 150px;
+
+  &__faixa {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+  }
+
+  &__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 0.35rem;
+  }
+
+  &__icone {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--app-raio);
+    display: grid;
+    place-items: center;
+
+    ion-icon {
+      font-size: 1.5rem;
+      color: #fff;
+    }
+  }
+
+  &__mais {
+    background: transparent;
+    border: 0;
+    padding: 0.25rem;
+    color: var(--ion-color-medium);
+    cursor: pointer;
+    min-height: 44px;
+    min-width: 32px;
+
+    ion-icon {
+      font-size: 1.25rem;
+    }
+  }
+
+  &__nome {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    color: var(--ion-color-medium);
+    font-size: 0.8rem;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    ion-icon {
+      font-size: 0.95rem;
+    }
+  }
+
+  ion-progress-bar {
+    border-radius: 999px;
+    height: 6px;
+  }
+
+  &__rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+
+    strong {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+.etiqueta {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--ion-color-step-150, #eee);
+  color: var(--ion-color-medium-shade);
+
+  &--alerta {
+    background: color-mix(in srgb, var(--ion-color-danger) 18%, transparent);
+    color: var(--ion-color-danger-shade);
+  }
+
+  &--ok {
+    background: color-mix(in srgb, var(--ion-color-success, #2dd36f) 18%, transparent);
+    color: var(--ion-color-success-shade, #28ba62);
+  }
+}

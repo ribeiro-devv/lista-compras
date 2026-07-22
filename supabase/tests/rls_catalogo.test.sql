@@ -11,7 +11,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(16);
+select plan(17);
 
 -- ----------------------------------------------------------------------------
 -- Dois usuarios de teste. Inserimos direto em auth.users: o gatilho

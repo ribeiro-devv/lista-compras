@@ -1,0 +1,151 @@
+.centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 1rem;
+}
+
+.texto-central {
+  text-align: center;
+}
+
+.vazio {
+  text-align: center;
+  max-width: 320px;
+  margin: 0 auto;
+
+  &__simbolo {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--ion-color-step-100, #f0f0f0);
+
+    ion-icon {
+      font-size: 2.75rem;
+      color: var(--ion-color-medium);
+    }
+  }
+
+  h2 {
+    margin: 0.5rem 0 0;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    line-height: 1.5;
+  }
+}
+
+.aviso-concluida {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: color-mix(in srgb, var(--ion-color-success, #2dd36f) 15%, transparent);
+  color: var(--ion-color-success-shade, #28ba62);
+  font-size: 0.9rem;
+
+  ion-icon {
+    font-size: 1.2rem;
+  }
+}
+
+ion-item-divider {
+  --background: var(--ion-background-color, #fff);
+  font-weight: 600;
+  padding-top: 0.5rem;
+
+  ion-icon {
+    font-size: 1.2rem;
+  }
+}
+
+.grupo-subtotal {
+  font-size: 0.85rem;
+  color: var(--ion-color-medium);
+  font-weight: 500;
+}
+
+.item--comprado {
+  --background: var(--ion-color-step-50, #f9f9f9);
+
+  ion-label h3 {
+    text-decoration: line-through;
+    color: var(--ion-color-medium);
+  }
+}
+
+.item-subtotal {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ion-color-step-700, #444);
+}
+
+/* Espaco extra para o rodape fixo nao cobrir o ultimo item. */
+.espaco-rodape {
+  height: 8.5rem;
+}
+
+.rodape-total {
+  &__interno {
+    padding: 0.85rem 1rem 0.5rem;
+    background: var(--ion-toolbar-background, var(--ion-background-color, #fff));
+    border-top: 1px solid var(--ion-color-step-150, #e4e4e4);
+
+    &--alerta {
+      background: color-mix(in srgb, var(--ion-color-danger) 10%, var(--ion-background-color, #fff));
+    }
+  }
+
+  &__linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 0.5rem;
+
+    .direita {
+      text-align: right;
+    }
+
+    .rotulo {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ion-color-medium);
+    }
+
+    strong {
+      font-size: 1.1rem;
+    }
+
+    .grande {
+      font-size: 1.5rem;
+    }
+  }
+
+  &__orcamento {
+    font-size: 0.8rem;
+    color: var(--ion-color-medium-shade);
+    margin-bottom: 0.5rem;
+
+    .rodape-total__interno--alerta & {
+      color: var(--ion-color-danger-shade);
+      font-weight: 500;
+    }
+  }
+
+  ion-progress-bar {
+    height: 6px;
+    border-radius: 999px;
+  }
+}
+
+/* FAB sobe para nao colidir com o rodape de total. */
+.fab-acima-rodape {
+  margin-bottom: 7rem;
+}

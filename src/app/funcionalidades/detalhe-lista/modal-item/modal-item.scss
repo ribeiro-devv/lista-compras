@@ -1,0 +1,83 @@
+.busca-status {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.sugestoes {
+  margin-top: 0.5rem;
+  border-radius: var(--app-raio);
+  overflow: hidden;
+}
+
+.tag-meu {
+  font-size: 0.7rem;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  background: var(--ion-color-step-150, #eee);
+}
+
+.sem-catalogo {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin: 0.75rem 0.25rem;
+}
+
+.editor {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ion-color-step-150, #eee);
+
+  &__titulo {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0 0 1rem;
+  }
+}
+
+.rotulo {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ion-color-medium-shade);
+  margin: 1.1rem 0 0.5rem;
+}
+
+.passo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  button {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 0;
+    background: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+
+    ion-icon {
+      font-size: 1.4rem;
+    }
+  }
+
+  &__valor {
+    text-align: center;
+    font-size: 1.1rem;
+  }
+}
+
+.subtotal {
+  margin: 1rem 0.25rem 0;
+  font-size: 1rem;
+
+  strong {
+    font-size: 1.15rem;
+    color: var(--ion-color-primary-shade);
+  }
+}

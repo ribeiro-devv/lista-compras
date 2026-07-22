@@ -21,6 +21,15 @@ revoke all on public.perfis     from anon;
 revoke all on public.categorias from anon;
 revoke all on public.produtos   from anon;
 
+-- GRANT de tabela + RLS sao duas camadas separadas e AMBAS obrigatorias:
+-- o RLS decide QUAIS linhas, o GRANT decide se o papel pode tocar na tabela.
+-- Sem estes grants, `authenticated` leva "permission denied" antes mesmo do
+-- RLS ser avaliado. Concedemos so o verbo que cada tabela realmente usa —
+-- perfis nao tem politica de insert/delete, entao nao ganha esses verbos.
+grant select, update                 on public.perfis     to authenticated;
+grant select, insert, update, delete on public.categorias to authenticated;
+grant select, insert, update, delete on public.produtos   to authenticated;
+
 -- ----------------------------------------------------------------------------
 -- perfis
 --

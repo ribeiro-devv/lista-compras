@@ -1,0 +1,102 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Minhas listas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="sair()" aria-label="Sair da conta">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="recarregar($any($event))">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (carregando()) {
+    <div class="centro">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  } @else if (erro()) {
+    <div class="centro texto-central ion-padding">
+      <p>{{ erro() }}</p>
+      <ion-button fill="outline" (click)="ngOnInit()">Tentar de novo</ion-button>
+    </div>
+  } @else if (!temListas()) {
+    <div class="centro vazio ion-padding">
+      <div class="vazio__simbolo"><ion-icon name="basket-outline"></ion-icon></div>
+      <h2>Nenhuma lista ainda</h2>
+      <p>
+        Olá, {{ nomeDaPessoa() }}! Crie sua primeira lista e comece a anotar o que
+        for acabando em casa.
+      </p>
+      <ion-button size="large" (click)="novaLista()">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        Criar primeira lista
+      </ion-button>
+    </div>
+  } @else {
+    <div class="grade ion-padding">
+      @for (lista of listas(); track lista.id) {
+        <button type="button" class="cartao" (click)="abrir(lista)">
+          <div class="cartao__faixa" [style.background]="lista.cor"></div>
+
+          <div class="cartao__topo">
+            <div class="cartao__icone" [style.background]="lista.cor">
+              <ion-icon [name]="lista.icone"></ion-icon>
+            </div>
+            <button
+              type="button"
+              class="cartao__mais"
+              aria-label="Opções da lista"
+              (click)="abrirOpcoes(lista, $event)"
+            >
+              <ion-icon name="ellipsis-vertical"></ion-icon>
+            </button>
+          </div>
+
+          <h2 class="cartao__nome">{{ lista.nome }}</h2>
+
+          <div class="cartao__meta">
+            <span>
+              <ion-icon name="cart-outline"></ion-icon>
+              {{ lista.quantidadeItens }}
+              {{ lista.quantidadeItens === 1 ? 'item' : 'itens' }}
+            </span>
+            @if (lista.dataPrevistaCompra) {
+              <span>
+                <ion-icon name="calendar-outline"></ion-icon>
+                {{ formatarData(lista.dataPrevistaCompra) }}
+              </span>
+            }
+          </div>
+
+          @if (lista.quantidadeItens > 0) {
+            <ion-progress-bar
+              [value]="lista.progresso"
+              [style.--progress-background]="lista.cor"
+            ></ion-progress-bar>
+          }
+
+          <div class="cartao__rodape">
+            <strong>{{ formatarReais(lista.total) }}</strong>
+            @if (lista.estourouOrcamento) {
+              <span class="etiqueta etiqueta--alerta">acima do orçamento</span>
+            } @else if (lista.concluida) {
+              <span class="etiqueta etiqueta--ok">concluída</span>
+            } @else if (lista.papel !== 'dono') {
+              <span class="etiqueta">compartilhada</span>
+            }
+          </div>
+        </button>
+      }
+    </div>
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="novaLista()" aria-label="Nova lista">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

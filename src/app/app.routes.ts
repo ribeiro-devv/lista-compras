@@ -36,6 +36,15 @@ export const rotas: Routes = [
       import('./funcionalidades/listas/pagina-listas/pagina-listas').then((m) => m.PaginaListas),
   },
   {
+    path: 'listas/:id',
+    title: 'Lista — Minha Lista',
+    canActivate: [guardaAutenticacao],
+    loadComponent: () =>
+      import('./funcionalidades/detalhe-lista/pagina-detalhe-lista/pagina-detalhe-lista').then(
+        (m) => m.PaginaDetalheLista,
+      ),
+  },
+  {
     path: '**',
     redirectTo: 'listas',
   },

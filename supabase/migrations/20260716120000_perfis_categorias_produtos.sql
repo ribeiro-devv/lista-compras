@@ -64,14 +64,21 @@ security definer
 set search_path = public, pg_temp
 as $$
 begin
-  insert into public.perfis (id, nome_exibicao)
+  insert into public.perfis (id, nome_exibicao, aceitou_termos_em)
   values (
     new.id,
     -- Nome vindo do cadastro; se ausente, usa a parte do e-mail antes do @.
     coalesce(
       nullif(trim(new.raw_user_meta_data ->> 'nome_exibicao'), ''),
       split_part(new.email, '@', 1)
-    )
+    ),
+    -- Carimba o consentimento no instante do cadastro quando o app sinaliza o
+    -- aceite. Prova de "quando consentiu" para a LGPD. Cadastros sem a flag
+    -- (ex.: criados direto no painel) ficam com nulo — sem consentimento fingido.
+    case
+      when (new.raw_user_meta_data ->> 'aceitou_termos') = 'true' then now()
+      else null
+    end
   )
   on conflict (id) do nothing;
   return new;
